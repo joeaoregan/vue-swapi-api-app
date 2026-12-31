@@ -1,0 +1,90 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 400 160"
+  width="400"
+  height="160"
+  role="img"
+  aria-labelledby="loading-title loading-desc"
+>
+  <title id="loading-title">Star Wars Loading Screen</title>
+  <desc id="loading-desc">
+    Animated loading screen displaying the text "A long time ago in a galaxy far, far away..." above a spinning cyan ring on a transparent background.
+  </desc>
+
+  <style>
+    .loading-container {
+      animation: fadeIn 1.5s ease-in-out both;
+    }
+
+    .loading-text {
+      fill: #00b2ff;
+      fill-opacity: 0.9;
+      font-family: "Avenir", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 22.4px;
+      font-weight: 400;
+      text-anchor: middle;
+    }
+
+    .spinner-track {
+      fill: none;
+      stroke: #00b2ff;
+      stroke-opacity: 0.3;
+      stroke-width: 4;
+    }
+
+    .spinner-arc {
+      fill: none;
+      stroke: #00b2ff;
+      stroke-width: 4;
+      stroke-dasharray: 28.274 84.823;
+      stroke-linecap: butt;
+    }
+
+    .spinner-rotator {
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      from {
+        transform: rotate(-135deg);
+      }
+      to {
+        transform: rotate(225deg);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .loading-container {
+        animation: none;
+        opacity: 1;
+      }
+
+      .spinner-rotator {
+        animation-duration: 6s;
+      }
+    }
+  </style>
+
+  <g class="loading-container">
+    <text class="loading-text" x="200" y="44">
+      <tspan x="200" dy="0">A long time ago in a galaxy far,</tspan>
+      <tspan x="200" dy="30">far away...</tspan>
+    </text>
+
+    <g transform="translate(200, 118)">
+      <circle class="spinner-track" cx="0" cy="0" r="18" />
+      <g class="spinner-rotator">
+        <circle class="spinner-arc" cx="0" cy="0" r="18" />
+      </g>
+    </g>
+  </g>
+</svg>

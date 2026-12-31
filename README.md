@@ -59,23 +59,23 @@ npm run serve
 
 ## Screenshots
 
-![Vue.js App 1](https://raw.githubusercontent.com/joeaoregan/vue-front-end-dev-app/master/screenshots/screenshot1.png "Vue.js App 1")
+![Vue.js App 1](screenshots/screenshot1.png "Vue.js App 1")
 
 ###### Vue.js App 1
 
-![Vue.js App 2](https://raw.githubusercontent.com/joeaoregan/vue-front-end-dev-app/master/screenshots/screenshot2.png "Vue.js App 2 - Popup")
+![Vue.js App 2](docs/images/tatooine-popup.webp "Vue.js App 2 - Popup")
 
 ###### Vue.js App 2 - Planet Information Popup
 
-![Vue.js App 3](https://raw.githubusercontent.com/joeaoregan/vue-front-end-dev-app/master/screenshots/screenshot3.png "Vue.js App 3 - User Error")
+![Vue.js App 3](docs/images/search-not-found.webp "Vue.js App 3 - User Error")
 
 ###### Vue.js App 3 - User Not Found Error
 
-![Vue.js App 4](https://raw.githubusercontent.com/joeaoregan/vue-front-end-dev-app/master/screenshots/screenshot4.png "Vue.js App 4 - Loading Screen")
+![Vue.js App 4](docs/images/svg/loading-screen.svg "Vue.js App 4 - Loading Screen")
 
 ###### Vue.js App 4 - Star Wars-themed loading screen
 
-### Customize configuration
+### Customise configuration
 
 See [Configuration Reference](https://cli.vuejs.org/config/).
 
