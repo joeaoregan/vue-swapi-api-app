@@ -15,6 +15,11 @@ const routes = [
     component: () => import("@/views/About.vue"),
   },
   {
+    path: "/3d",
+    name: "Helmet3D",
+    component: () => import("@/views/Helmet3D.vue"),
+  },
+  {
     path: "/:pathMatch(.*)*",
     name: "NotFound",
     component: NotFound,

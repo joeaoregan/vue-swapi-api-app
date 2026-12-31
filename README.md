@@ -6,6 +6,7 @@
 ![Router 5](https://img.shields.io/badge/Router-5.0.4-42b883?style=for-the-badge&logo=vue.js&logoColor=white)
 ![Express 5](https://img.shields.io/badge/Express-5.2.1-000000?style=for-the-badge&logo=express&logoColor=white)
 ![Axios](https://img.shields.io/badge/Axios-1.13.6-5a29e4?style=for-the-badge&logo=axios&logoColor=white)
+![Three.js 0.188](https://img.shields.io/badge/Three.js-0.188.0-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
 ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white)
 ![NPM Version](https://img.shields.io/badge/NPM-%3E%3D10.0.0-cb3837?style=for-the-badge&logo=npm)
 
@@ -34,7 +35,7 @@
 
 - [Live Render App](https://vuejs-frontenddemo.onrender.com/ "See App on Render")
 - [YouTube Demo](https://youtu.be/IHqwXBT4aNg)
-- [Porfolio Docs](https://joeaoregan.github.io/projects/#star-wars-api-swapi-application)
+- [Portfolio Docs](https://joeaoregan.github.io/projects/#star-wars-api-swapi-application)
 
 ## Installation & Running
 
@@ -56,6 +57,8 @@ npm run serve
 - Component‑scoped CSS
 - Clean project structure
 - Client‑side pagination (page navigation + adjustable page size)
+- Dark mode toggle
+- Interactive 3D Darth Vader helmet demo (`/#/3d`) built with Three.js and cursor tracking
 
 ## Screenshots
 
@@ -82,38 +85,47 @@ See [Configuration Reference](https://cli.vuejs.org/config/).
 ## Tech Stack
 
 - Vue 3 (Composition API + Options API hybrid)
+- Vue Router 5 (hash-based routing)
+- Three.js (WebGL / `.glb` 3D rendering)
 - Axios for API requests
+- Express 5 (static production server)
 - Component‑scoped CSS
 - Hosted on Render
 
 ## Project Structure
 
 ```
-assets/         # Images, icons, logos
-components/
-  darkmode/     # Dark mode toggle
-  loading/      # Loading screen
-  navbar/       # Navigation bar
-  pagination/   # Pagination component
-  popup/        # Planet + Person popups
-  scroll/       # Scroll-to-top button
-  scrolling/    # Star Wars intro text
-  search/       # SearchBox component
-  table/        # UserTable component
-router/         # Vue Router setup
-styles/         # Main style
-views/
-  About.vue     # Scrolling intro page
-  Home.vue      # Main SWAPI table view
-  NotFound.vue  # 404 page
-App.vue         # Root component
-main.js         # App entry point
+public/
+  glb/          # 3D GLB models (darth_vader_helmet.glb)
+src/
+  assets/       # Images, icons, logos
+  components/
+    darkmode/   # Dark mode toggle
+    helmet/     # 3D Darth Vader helmet (Three.js)
+    loading/    # Loading screen
+    navbar/     # Navigation bar
+    pagination/ # Pagination component
+    popup/      # Planet + Person popups
+    scroll/     # Scroll-to-top button
+    scrolling/  # Star Wars intro text
+    search/     # SearchBox component
+    table/      # PeopleTable & PlanetsTable components
+  router/       # Vue Router setup
+  styles/       # Main style
+  views/
+    About.vue     # Scrolling intro page
+    Helmet3D.vue  # Interactive 3D helmet demo (/3d)
+    Home.vue      # Main SWAPI table view
+    NotFound.vue  # 404 page
+  App.vue       # Root component
+  main.js       # App entry point
 ```
 
 ---
 
 ## Recent Changes
 
+- Added interactive `/3d` Darth Vader helmet demo using Three.js (`.glb` model with cursor tracking)
 - Switched back to swapi.dev
 - Cleaned up Home.vue and UserTable.vue
 - Added Star Wars–themed loading screen
@@ -126,6 +138,13 @@ main.js         # App entry point
 
 ([Swapi.tech](https://swapi.tech)) API data for comparison:
 [People](https://swapi.tech/api/people/?page=1&format=json) and [Planet](https://swapi.tech/api/planets/1/?page=1&format=json) JSON data
+
+---
+
+## 3D Model Attribution
+
+> [!NOTE]  
+> The Darth Vader Helmet `.glb` model used on the `/#/3d` demo page was downloaded from [Sketchfab — Darth Vader Helmet](https://sketchfab.com/3d-models/darth-vader-helmet-6d4da7fbe3864661a1305c2feac01d8f#download).
 
 ---
 

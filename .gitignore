@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # render
 package-lock.json
+
+# Local dev
+dev/
