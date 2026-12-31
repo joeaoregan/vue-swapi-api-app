@@ -62,6 +62,10 @@ npm run serve
 
 ## Screenshots
 
+![Three.js 3D](docs/images/helmet-3d-cursor.webp "Helmet 3D Cursor")
+
+###### Added a GLB file to follow the cursor movement around the screen /3d
+
 ![Vue.js App 1](screenshots/screenshot1.png "Vue.js App 1")
 
 ###### Vue.js App 1

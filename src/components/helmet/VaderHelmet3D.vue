@@ -1,7 +1,9 @@
 <template>
   <div class="helmet-3d-stage" ref="containerRef">
-    <div v-if="loading" class="helmet-3d-status">Loading 3D helmet...</div>
-    <div v-else-if="error" class="helmet-3d-status helmet-3d-error">
+    <div v-if="loading && showStatus" class="helmet-3d-status">
+      Loading 3D helmet...
+    </div>
+    <div v-else-if="error && showStatus" class="helmet-3d-status helmet-3d-error">
       {{ error }}
     </div>
   </div>
@@ -26,6 +28,22 @@ const props = defineProps({
     type: Number,
     default: 0,
   },
+  cameraZ: {
+    type: Number,
+    default: null,
+  },
+  fitPadding: {
+    type: Number,
+    default: 1.25,
+  },
+  showStatus: {
+    type: Boolean,
+    default: true,
+  },
+  trackRelativeToElement: {
+    type: Boolean,
+    default: false,
+  },
 });
 
 const containerRef = ref(null);
@@ -39,6 +57,7 @@ let pmremGenerator = null;
 let envRenderTarget = null;
 let pivotGroup = null;
 let modelGroup = null;
+let boundingRadius = 1.4;
 let animationFrameId = null;
 let resizeObserver = null;
 
@@ -50,11 +69,34 @@ const prefersReducedMotion =
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function handlePointerMove(event) {
-  const nx = (event.clientX / window.innerWidth) * 2 - 1;
-  const ny = -(event.clientY / window.innerHeight) * 2 + 1;
+function updatePointerFromClient(clientX, clientY) {
+  let nx;
+  let ny;
+
+  if (props.trackRelativeToElement && containerRef.value) {
+    const rect = containerRef.value.getBoundingClientRect();
+    const centreX = rect.left + rect.width / 2;
+    const centreY = rect.top + rect.height / 2;
+    nx = (clientX - centreX) / (window.innerWidth * 0.5);
+    ny = -(clientY - centreY) / (window.innerHeight * 0.5);
+  } else {
+    nx = (clientX / window.innerWidth) * 2 - 1;
+    ny = -(clientY / window.innerHeight) * 2 + 1;
+  }
+
   pointer.x = Math.max(-1, Math.min(1, nx));
   pointer.y = Math.max(-1, Math.min(1, ny));
+}
+
+function handlePointerMove(event) {
+  updatePointerFromClient(event.clientX, event.clientY);
+}
+
+function handleTouch(event) {
+  if (event.touches && event.touches.length > 0) {
+    const touch = event.touches[0];
+    updatePointerFromClient(touch.clientX, touch.clientY);
+  }
 }
 
 function handlePointerLeave() {
@@ -62,12 +104,28 @@ function handlePointerLeave() {
   pointer.y = 0;
 }
 
+function updateCameraDistance() {
+  if (!camera) return;
+  if (props.cameraZ !== null) {
+    camera.position.z = props.cameraZ;
+    return;
+  }
+
+  // Fit the full 3D bounding sphere into both vertical and horizontal FOV
+  // so the helmet never clips against the canvas edges at any rotation angle
+  const vFov = THREE.MathUtils.degToRad(camera.fov);
+  const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
+  const minFov = Math.min(vFov, hFov);
+  camera.position.z = (boundingRadius / Math.sin(minFov / 2)) * props.fitPadding;
+}
+
 function updateSize() {
   if (!containerRef.value || !renderer || !camera) return;
-  const width = containerRef.value.clientWidth || window.innerWidth;
-  const height = containerRef.value.clientHeight || 480;
+  const width = containerRef.value.clientWidth || 100;
+  const height = containerRef.value.clientHeight || 100;
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
+  updateCameraDistance();
   renderer.setSize(width, height, false);
 }
 
@@ -80,17 +138,24 @@ watch(
   }
 );
 
+watch(
+  () => [props.cameraZ, props.fitPadding],
+  () => {
+    updateCameraDistance();
+  }
+);
+
 onMounted(() => {
   const container = containerRef.value;
   if (!container) return;
 
   scene = new THREE.Scene();
 
-  const width = container.clientWidth || window.innerWidth;
-  const height = container.clientHeight || 480;
+  const width = container.clientWidth || 100;
+  const height = container.clientHeight || 100;
 
   camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
-  camera.position.set(0, 0, 5.2);
+  updateCameraDistance();
 
   renderer = new THREE.WebGLRenderer({
     antialias: true,
@@ -153,6 +218,13 @@ onMounted(() => {
       root.position.multiplyScalar(targetScale);
 
       modelGroup.add(root);
+
+      // Measure normalised bounding sphere so camera distance fits all rotation angles
+      const normBox = new THREE.Box3().setFromObject(modelGroup);
+      const normSphere = normBox.getBoundingSphere(new THREE.Sphere());
+      boundingRadius = normSphere.radius || 1.4;
+      updateCameraDistance();
+
       loading.value = false;
     },
     undefined,
@@ -163,7 +235,11 @@ onMounted(() => {
     }
   );
 
+  // Pointer events for desktop/stylus + passive touch events for smooth mobile drag tracking
   window.addEventListener("pointermove", handlePointerMove, { passive: true });
+  window.addEventListener("pointerdown", handlePointerMove, { passive: true });
+  window.addEventListener("touchstart", handleTouch, { passive: true });
+  window.addEventListener("touchmove", handleTouch, { passive: true });
   window.addEventListener("pointerleave", handlePointerLeave, { passive: true });
   window.addEventListener("resize", updateSize);
 
@@ -187,7 +263,6 @@ onMounted(() => {
       pivotGroup.rotation.x = -smoothPointer.y * maxPitch;
 
       if (props.mode === "follow") {
-        // Compute visible world extents at z = 0 so the helmet glides across the stage
         const vFov = THREE.MathUtils.degToRad(camera.fov);
         const visibleHeight = 2 * Math.tan(vFov / 2) * camera.position.z;
         const visibleWidth = visibleHeight * camera.aspect;
@@ -213,6 +288,9 @@ onUnmounted(() => {
   if (animationFrameId) cancelAnimationFrame(animationFrameId);
 
   window.removeEventListener("pointermove", handlePointerMove);
+  window.removeEventListener("pointerdown", handlePointerMove);
+  window.removeEventListener("touchstart", handleTouch);
+  window.removeEventListener("touchmove", handleTouch);
   window.removeEventListener("pointerleave", handlePointerLeave);
   window.removeEventListener("resize", updateSize);
 

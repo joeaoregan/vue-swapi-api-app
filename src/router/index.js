@@ -16,6 +16,11 @@ const routes = [
   },
   {
     path: "/3d",
+    name: "Home3D",
+    component: () => import("@/views/Home3D.vue"),
+  },
+  {
+    path: "/3d-test",
     name: "Helmet3D",
     component: () => import("@/views/Helmet3D.vue"),
   },
