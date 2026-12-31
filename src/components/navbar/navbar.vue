@@ -7,8 +7,20 @@
     </div>
 
     <div class="icon">
-      <router-link to="/about">
+      <router-link to="/about" title="About">
         <img alt="About" src="@/assets/info.png" width="30" />
+      </router-link>
+    </div>
+
+    <div class="icon nav-text-item">
+      <router-link to="/3d" class="nav-pill" title="Home with 3D Helmet">
+        3D
+      </router-link>
+    </div>
+
+    <div class="icon nav-text-item">
+      <router-link to="/3d-test" class="nav-pill" title="3D Helmet Test">
+        3D Test
       </router-link>
     </div>
 

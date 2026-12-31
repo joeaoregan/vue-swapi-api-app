@@ -1,19 +1,50 @@
 .navbar {
-    position: fixed;
-    top: 0;
-    height: 40px;
-    color: white;
-    background-color: black;
-    z-index: 1;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  color: white;
+  background-color: black;
+  z-index: 10;
 }
 
-.icon {    
-    display: inline-block;
-    width: auto;
-    height: auto;
-    padding: 5px 5px 0px 5px;
+.navbar a,
+.navbar a.nav-pill {
+  color: white;
+  text-decoration: none;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 6px;
 }
 
 .icon:hover {
-    background-color: #333;
+  background-color: #333;
+}
+
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding: 0 8px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-pill.router-link-exact-active {
+  background-color: #990000;
+  border-color: #990000;
 }
